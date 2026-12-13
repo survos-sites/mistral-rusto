@@ -3,8 +3,8 @@
 # (tiny: imagor's pin; small: hashed from the files we evaluated).
 
 FROM rust:1.98.1-bookworm AS build
-# Merge of PR #31 into rusto-rs main.
-ARG RUSTO_REV=351106935246d1ee7a607597148794f7d3bd223b
+# rusto-rs main after v0.4.1 (adds auto_config profiling, relief/stroke calibration).
+ARG RUSTO_REV=0c5b1de33737f2a3a5770e3c5bce7e8aae672800
 RUN git clone https://github.com/byrizki/rusto-rs.git /src && cd /src && git checkout "$RUSTO_REV"
 WORKDIR /src
 RUN cargo build --release --locked -p rusto-server
