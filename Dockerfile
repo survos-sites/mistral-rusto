@@ -3,6 +3,8 @@
 # (tiny: imagor's pin; small: hashed from the files we evaluated).
 
 FROM rust:1.98.1-bookworm AS build
+# Optional: cap parallel rustc jobs where build memory is tight (e.g. a 4 GB podman VM). Unset = cargo default.
+ARG CARGO_BUILD_JOBS
 # rusto-rs main after v0.4.1 (adds auto_config profiling, relief/stroke calibration).
 ARG RUSTO_REV=0c5b1de33737f2a3a5770e3c5bce7e8aae672800
 RUN git clone https://github.com/byrizki/rusto-rs.git /src && cd /src && git checkout "$RUSTO_REV"
@@ -21,6 +23,7 @@ RUN sha256sum -c /models.sha256
 # rusto-server's own tests run against the verified models and fail the build if they break. The workspace
 # release profile aborts on panic, which the test harness cannot use, hence release-with-debug.
 FROM build AS test
+ARG CARGO_BUILD_JOBS
 COPY --from=models /models /models
 RUN OCR_MODELS_DIR=/models cargo test --locked -p rusto-server --profile release-with-debug
 
