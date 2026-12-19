@@ -5,8 +5,8 @@
 FROM rust:1.98.1-bookworm AS build
 # Optional: cap parallel rustc jobs where build memory is tight (e.g. a 4 GB podman VM). Unset = cargo default.
 ARG CARGO_BUILD_JOBS
-# rusto-rs main after v0.4.1 (adds auto_config profiling, relief/stroke calibration).
-ARG RUSTO_REV=0c5b1de33737f2a3a5770e3c5bce7e8aae672800
+# rusto-rs main after v0.4.1: auto_config, relief calibration, PP-OCRv6 det back to 736, CTC space recovery opt-in (#39), rusto-server layout_reading/auto_config (#40).
+ARG RUSTO_REV=59b21bb1863bc1ec9205c6efbae6ae71c0dfd809
 RUN git clone https://github.com/byrizki/rusto-rs.git /src && cd /src && git checkout "$RUSTO_REV"
 WORKDIR /src
 RUN cargo build --release --locked -p rusto-server
